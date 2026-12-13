@@ -1,5 +1,7 @@
 # Tributary
 
+**Authors:** Ayush Sheta · [github.com/Ayushsheta2005](https://github.com/Ayushsheta2005) and Shivam Gupta · [github.com/loser2208](https://github.com/loser2208)
+
 **A multi-tenant customer-feedback ingestion and LLM-classification engine in Go.**
 Slack, JSON and CSV feedback flows through an idempotent, version-ordered pipeline into Postgres,
 gets classified into each tenant's taxonomy by Claude under a fairness scheduler and a budget, and is
