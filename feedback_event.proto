@@ -1,0 +1,36 @@
+// FeedbackEvent is the queue payload between ingest and apply.
+//
+// Evolution policy (enforced by internal/model/codec_test.go):
+//   * Only ADD fields, with new field numbers. Never change a field's number or type.
+//   * Removed fields are listed in `reserved` (number AND name) so they are never reused.
+//   * Consumers must tolerate unknown fields (proto3 keeps them on re-marshal).
+//   * A message written by any older schema must decode under the current one;
+//     the queue can hold messages written by an older deploy during a rollout.
+syntax = "proto3";
+
+package tributary.v1;
+
+option go_package = "tributary/internal/gen/tributaryv1";
+
+message AttrValue {
+  oneof value {
+    string s = 1;
+    double n = 2;
+    bool b = 3;
+  }
+}
+
+message FeedbackEvent {
+  string tenant_id = 1;
+  string source = 2;
+  string external_id = 3;
+  string delivery_id = 4;
+  int64 version_ts = 5;
+  int64 version_tb = 6;
+  bool deleted = 7;
+  string text = 8;
+  string author = 9;
+  int64 created_at_us = 10;
+  map<string, AttrValue> attrs = 11;
+  int64 received_at_us = 12;
+}

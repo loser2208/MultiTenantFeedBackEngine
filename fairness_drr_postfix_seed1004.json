@@ -1,0 +1,37 @@
+{
+  "params": {
+    "Mode": "",
+    "Seconds": 110,
+    "Warmup": 10,
+    "Light": 9,
+    "LightRate": 2.3,
+    "HeavyFactor": 100,
+    "Workers": 8,
+    "BatchSize": 10,
+    "Latency": 150000000,
+    "PerItem": 25000000,
+    "Inserters": 4,
+    "Seed": 0
+  },
+  "modelled_capacity_items_per_s": 200,
+  "hardware": "darwin/arm64, 10 logical CPUs, go1.27.4; Postgres on localhost",
+  "runs": [
+    {
+      "mode": "drr",
+      "seed": 1004,
+      "light_samples": 2058,
+      "light_censored": 0,
+      "light_wait_p50_s": 0.070434,
+      "light_wait_p99_s": 0.242249,
+      "light_e2e_p50_s": 0.272038,
+      "light_e2e_p99_s": 0.795516,
+      "heavy_e2e_p50_s": 41.334641,
+      "heavy_items_per_s": 92.88,
+      "total_items_per_s": 113.45,
+      "offered_items_per_s": 249.6665352178026,
+      "mean_batch_items": 4.195688225538972,
+      "service_p50_s": 0.358764667,
+      "heavy_samples": 8103
+    }
+  ]
+}

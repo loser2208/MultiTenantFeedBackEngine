@@ -1,0 +1,6 @@
+.local/
+/bin/
+*.test
+/results/raw/
+/data/banking77/
+/resume/

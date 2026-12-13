@@ -1,0 +1,41 @@
+{
+  "hardware": "darwin/arm64, 10 logical CPUs, go1.27.4; Postgres on localhost",
+  "points": [
+    {
+      "workers": 1,
+      "messages": 50000,
+      "objects": 10000,
+      "seconds": 13.192656,
+      "messages_per_s": 3789.987399049896
+    },
+    {
+      "workers": 2,
+      "messages": 50000,
+      "objects": 10000,
+      "seconds": 7.388459125,
+      "messages_per_s": 6767.310903949814
+    },
+    {
+      "workers": 4,
+      "messages": 50000,
+      "objects": 10000,
+      "seconds": 5.019577208,
+      "messages_per_s": 9960.998292906424
+    },
+    {
+      "workers": 8,
+      "messages": 50000,
+      "objects": 10000,
+      "seconds": 3.211127958,
+      "messages_per_s": 15570.852564574134
+    },
+    {
+      "workers": 16,
+      "messages": 50000,
+      "objects": 10000,
+      "seconds": 2.486484542,
+      "messages_per_s": 20108.711377623356
+    }
+  ],
+  "note": "Each message: inbox-deduplicated delivery → group lease → version-guarded full-snapshot apply → AckTx commit. Single local Postgres, default config, fsync on."
+}
